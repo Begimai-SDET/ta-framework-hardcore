@@ -3,6 +3,7 @@ package com.begimai.framework.tests.regression;
 import com.begimai.framework.business.model.ComputeEngineConfig;
 import com.begimai.framework.business.model.EstimateResult;
 import com.begimai.framework.business.service.GoogleCloudPricingService;
+import com.begimai.framework.core.driver.DriverManager;
 import com.begimai.framework.tests.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -27,5 +28,10 @@ public class AddComputeEngineTest extends BaseTest {
 
         Assert.assertTrue(result.getTotalCost().contains("$"),
                 "Total price does not contain '$'. Actual: " + result.getTotalCost());
+    }
+    @Test
+    public void failingTestWithScreenshot() {
+        DriverManager.getDriver().get("https://www.google.com");
+        Assert.fail("Intentional failure to check screenshot attachment");
     }
 }
